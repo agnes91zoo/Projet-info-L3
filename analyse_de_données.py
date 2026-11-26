@@ -11,7 +11,7 @@ df = df.drop(columns=["Title","Overview","Popularity","Vote_Count","Poster_Url",
 # print(df.head(5))
 
 
-#suppressions des colonnes avec des cases vides 
+#suppressions des lignes avec des cases vides 
 
 # print(df.isna().sum())
 df = df.dropna()
@@ -46,5 +46,10 @@ df = df.drop(columns=["Genre"])
 
 # On convertie les langues de films qui sont des chaines de caractères en numéro 
 
-langue = df["Original_Language"].str.get_commies(sep=",") 
-print(langue)
+df["Language"] = df["Original_Language"].astype("category").cat.codes
+langues = df["Original_Language"].astype("category")
+df["Language"] = langues.cat.codes
+langue_vers_code = {langue: code for code, langue in enumerate(langues.cat.categories)}
+df = df.drop(columns=["Original_Language"])
+#print(df[["Original_Language", "Language"]].head(50))
+print(df.head(5))
